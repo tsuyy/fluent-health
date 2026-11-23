@@ -458,6 +458,7 @@ footer .container { display: flex; justify-content: space-between; align-items: 
   }
 }
 
+.data-source:last-child { grid-column: 1 / -1; }
 .data-source {
   background: var(--bg-card);
   border-radius: 14px;

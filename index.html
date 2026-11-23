@@ -49,8 +49,8 @@
           <div class="hero-stat-label">miles logged</div>
         </div>
         <div>
-          <div class="hero-stat-val">101</div>
-          <div class="hero-stat-label">biomarkers tracked</div>
+          <div class="hero-stat-val">1,831</div>
+          <div class="hero-stat-label">workouts logged</div>
         </div>
       </div>
   </section>
@@ -308,14 +308,15 @@
   <div class="container">
 
     <div class="eyebrow fade-in">03 · The data behind it</div>
-    <h2 class="fade-in">Nearly five years of signal.<br>Two blood draws.<br>One annotation layer.</h2>
+    <h2 class="fade-in">Nearly five years of signal.<br>One annotation layer.</h2>
 
     <p class="fade-in" style="max-width: 640px; margin-bottom: 24px;">
-      This project draws on three sources with fundamentally different
-      temporal resolution and epistemic properties — the wearable
-      without blood panels misses upstream causes, blood panels
-      without the wearable miss day-to-day dynamics, and both without
-      lived context miss the story that explains the pattern. All
+      The prototype draws on two sources with different temporal
+      resolution — continuous wearable signals, and the lived context I
+      annotated by hand. The wearable can show that something changed but
+      not why; context offers candidate explanations, but only when someone
+      records it. Clinical measurements were part of my initial mental
+      model, but I did not include any clinical data in this build. All
       processing happens locally; no health data is stored externally
       or included in this repository.
     </p>
@@ -324,8 +325,7 @@
       <div class="mn-label">Data processing</div>
       <div class="mn-text">
         HealthKit XML and workout records were parsed with Python and
-        pandas, deduplicated across overlapping sources. Function
-        Health blood panels were extracted from PDF with pdfplumber.
+        pandas, deduplicated across overlapping sources.
         Fluent’s live views compare each metric against a rolling
         90-day personal norm; the analyses in this case study use the
         mean of the previous 30 nights, and the sober experiment compares
@@ -377,27 +377,6 @@
       <div class="ds-stat">
         <div class="ds-val">1,827</div>
         <div class="ds-label">Total hours logged</div>
-      </div>
-    </div>
-  </div>
- 
-  <div class="data-source">
-    <div class="ds-header">
-      <div class="ds-type">Periodic clinical</div>
-      <div class="ds-freq">Twice · Nov 2025</div>
-    </div>
-    <div class="ds-stats">
-      <div class="ds-stat">
-        <div class="ds-val">101</div>
-        <div class="ds-label">Biomarkers parsed</div>
-      </div>
-      <div class="ds-stat">
-        <div class="ds-val">2</div>
-        <div class="ds-label">Draws — annual check-up</div>
-      </div>
-      <div class="ds-stat">
-        <div class="ds-val">8</div>
-        <div class="ds-label">Biomarker categories</div>
       </div>
     </div>
   </div>
@@ -845,7 +824,6 @@
           <span>React</span>
           <span>Framer Motion</span>
           <span>Apple HealthKit</span>
-          <span>Function Health</span>
         </div>
       </div>
 
@@ -935,7 +913,7 @@
   <footer>
     <div class="container">
       <span class="nav-logo">fluent<span>.</span></span>
-      <span>Apple Watch · Function Health · 2022–2026</span>
+      <span>Apple Watch · 2022–2026</span>
     </div>
   </footer>
 
