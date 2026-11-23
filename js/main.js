@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 ============================================================ */
 
 /* ============================================================
-   VO2 MAX CHART v2 — quarterly avg → monthly avg
+   VO2 MAX CHART v2 -  quarterly avg → monthly avg
    Replaces the existing vo2_chart.js block in main.js wholesale.
 
    Same two-layer structure as before: a line of monthly averages,
@@ -26,12 +26,12 @@ document.addEventListener('DOMContentLoaded', () => {
    (the specific number lives in the tooltip, not the dot's position).
 
    This also resolves the open Q3-vs-Q4 question from the quarterly
-   version — Oct 20, 2023 is unambiguously month key '2023-10' now,
+   version -  Oct 20, 2023 is unambiguously month key '2023-10' now,
    no boundary judgment call needed.
 
    57 months of data makes a label for every point unreadable, so the
    x-axis only prints Jan/Apr/Jul/Oct (year at Jan, bare month
-   otherwise) — same declutter logic as the old year-at-Q1 approach,
+   otherwise) -  same declutter logic as the old year-at-Q1 approach,
    just quarterly ticks over monthly data instead of monthly ticks
    over quarterly data.
 ============================================================ */
@@ -60,11 +60,11 @@ if (vo2Canvas && window.Chart) {
     { month: '2026-07', avg: 39.04 }, { month: '2026-08', avg: 39.30 }, { month: '2026-09', avg: 39.60 },
   ];
 
-  // Specific single-day readings — real test values, not monthly averages.
+  // Specific single-day readings -  real test values, not monthly averages.
   const POINT_ANNOTATIONS = {
-    '2022-03': { value: 40.23, date: 'Mar 4, 2022', note: 'All-time high — XC skiing with a dog' },
-    '2023-10': { value: 29.61, date: 'Oct 20, 2023', note: 'All-time low — base-building dip' },
-    '2026-09': { value: 39.32, date: 'Sep 27, 2026', note: 'Current — nearly back to peak, different training' },
+    '2022-03': { value: 40.23, date: 'Mar 4, 2022', note: 'All-time high: XC skiing with a dog' },
+    '2023-10': { value: 29.61, date: 'Oct 20, 2023', note: 'All-time low: base-building dip' },
+    '2026-09': { value: 39.32, date: 'Sep 27, 2026', note: 'Current: nearly back to peak, different training' },
   };
 
   const labels = VO2_MONTHLY.map((d) => d.month);
@@ -73,7 +73,7 @@ if (vo2Canvas && window.Chart) {
   const pointRadii = labels.map((m) => (POINT_ANNOTATIONS[m] ? 0 : 1.5));
   const pointColors = labels.map(() => '#444441');
 
-  // Annotation dots sit ON the line, at the month's actual average —
+  // Annotation dots sit ON the line, at the month's actual average - 
   // the specific single-day number lives in the tooltip instead.
   const annotationPoints = labels.map((m, i) =>
     POINT_ANNOTATIONS[m] ? lineData[i] : null
@@ -134,7 +134,7 @@ if (vo2Canvas && window.Chart) {
               if (item.datasetIndex === 1) {
                 const m = labels[item.dataIndex];
                 const a = POINT_ANNOTATIONS[m];
-                return a ? `Actual reading: ${a.value} mL/min·kg — ${a.date}` : '';
+                return a ? `Actual reading: ${a.value} mL/min·kg, ${a.date}` : '';
               }
               return `Month average: ${item.formattedValue} mL/min·kg`;
             },

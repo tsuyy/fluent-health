@@ -2,7 +2,7 @@
 
 ### What the numbers don't tell you.
 
-> A design prototype for an interpretive system that helps people make sense of longitudinal health data — without pretending to understand your life better than they do.
+> A design prototype for an interpretive system that helps people make sense of longitudinal health data, without pretending to understand your life better than they do.
 
 **Live:** [fluent.yvntsu.design](https://fluent.yvntsu.design)
 
@@ -12,13 +12,13 @@
 
 Fluent is an HCI case study exploring a question that emerged from nearly five years of my own health data:
 
-> **How can an interpretive system help people notice meaningful patterns in their bodies — without claiming to understand their lives better than they do?**
+> **How can an interpretive system help people notice meaningful patterns in their bodies, without claiming to understand their lives better than they do?**
 
 I designed the interaction and built a working prototype on my own data. The project began as a single-subject self-study using Apple Watch data and manually annotated life context. The data surfaced patterns I could not see in individual measurements, but it also exposed the limits of interpreting one person's body from one person's perspective.
 
 I then conducted generative interviews with ten participants and interviews with three clinical experts to test the assumptions behind the system.
 
-The research changed the design substantially — from explaining health metrics to surfacing observations, asking questions, and making uncertainty visible.
+The research changed the design substantially: from explaining health metrics to surfacing observations, asking questions, and making uncertainty visible.
 
 ---
 
@@ -26,9 +26,9 @@ The research changed the design substantially — from explaining health metrics
 
 Nearly five years of longitudinal data surfaced patterns that were invisible at the level of individual measurements:
 
-- **A fever-arc finding I withdrew** — in May 2026 an AI-assisted analysis connected small early changes in my HRV and wrist temperature (resting heart rate unchanged, no symptoms) to a fever that followed nearly two weeks later, read them as "13 days of warning," and I published it as "My watch knew. I didn't." without testing it. I withdrew it on Oct 28, 2026 after re-auditing it against my own history, the same wrist-temperature and HRV signals also fit a hot-room class plus a long run, and I could not rule illness in or out. A pattern isn't an explanation.
-- **Tennis as the strongest recovery signal in this dataset** — across 39 sessions, HRV peaked two days after tennis at **+4.2ms above the mean of the previous 30 nights**.
-- **Nearly five years of change, with an unresolved cause** — Apple’s VO2 max estimate and my resting heart rate both improved over nearly five years, but my training, the workouts the estimate draws on, and my watch changed over the same period, so I can't separate the cause.
+- **A fever-arc finding I withdrew**: in May 2026 an AI-assisted analysis connected small early changes in my HRV and wrist temperature (resting heart rate unchanged, no symptoms) to a fever that followed nearly two weeks later, read them as "13 days of warning," and I published it as "My watch knew. I didn't." without testing it. I withdrew it on Oct 28, 2026 after re-auditing it against my own history, the same wrist-temperature and HRV signals also fit a hot-room class plus a long run, and I could not rule illness in or out. A pattern isn't an explanation.
+- **Tennis as the strongest recovery signal in this dataset**: across 39 sessions, HRV peaked two days after tennis at **+4.2ms above the mean of the previous 30 nights**.
+- **Nearly five years of change, with an unresolved cause**: Apple’s VO2 max estimate and my resting heart rate both improved over nearly five years, but my training, the workouts the estimate draws on, and my watch changed over the same period, so I can't separate the cause.
 
 These findings were not treated as conclusions. They became research questions.
 
@@ -57,7 +57,7 @@ The prototype does not include clinical data: the periodic-clinical source belon
 I conducted **12 research sessions with 13 people**:
 
 - **10 participants** across health-engaged wearable users in their 30s–40s and retired adults 60+ focused on maintaining specific capabilities
-- **3 clinical experts** — an ICU nurse and two anesthesiologists
+- **3 clinical experts**: an ICU nurse and two anesthesiologists
 - Seven of the ten generative participants also took part in a **concept probe**
 - One participant session included two participants together, resulting in **9 participant sessions involving 10 participants**
 
@@ -111,7 +111,7 @@ It depends on the domain and on trust. The same person was capable on running an
 
 I initially framed Fluent around connecting today's choices to a future self decades away.
 
-Research revealed substantially different relationships to the future — including people who actively avoid thinking that far ahead.
+Research revealed substantially different relationships to the future, including people who actively avoid thinking that far ahead.
 
 **Design implication, not built: Fluent should meet people inside their own time horizon rather than imposing one. The prototype does not yet reflect this.**
 
@@ -129,11 +129,11 @@ Research showed that trust is fragile: a single interpretation that conflicts wi
 
 Fluent combines:
 
-- **Longitudinal personal data** — Apple HealthKit activity, heart rate, HRV, sleep, wrist temperature, and VO₂ max
-- **Lived context** — manually annotated travel, training, illness, recovery, and other life events
-- **Personal baselines** — measurements interpreted relative to an individual's own historical patterns rather than population averages
-- **An interpretive layer (designed)** — connecting signals without treating correlation as certainty. The interpretive language is authored by me, not generated by a model.
-- **An interactive React prototype** — demonstrating the resulting experience on my own data
+- **Longitudinal personal data**: Apple HealthKit activity, heart rate, HRV, sleep, wrist temperature, and VO₂ max
+- **Lived context**: manually annotated travel, training, illness, recovery, and other life events
+- **Personal baselines**: measurements interpreted relative to an individual's own historical patterns rather than population averages
+- **An interpretive layer (designed)**: connecting signals without treating correlation as certainty. The interpretive language is authored by me, not generated by a model.
+- **An interactive React prototype**: demonstrating the resulting experience on my own data
 
 | | Status |
 |---|---|
@@ -153,10 +153,10 @@ The prototype tests how an interpretation should be presented, not whether a mod
 Fluent explores a different role for AI in personal health: not to tell people what their data means, but to help them investigate what might explain it. The goal is better-informed questions, not more confident answers.
 
 **Open questions**
-- *Meaningful deviations* — a +10 bpm RHR rule would flag about 20 days a year in my data. When is a change worth surfacing?
-- *Changing baselines* — training, travel, and routine shift what's normal. How can Fluent recognize when a baseline is no longer relevant?
-- *Context and recall* — what would people be comfortable sharing, and how could Fluent help them recall it?
-- *False patterns* — more history creates more opportunities for coincidence. How can Fluent prevent hypotheses from reading as conclusions?
+- *Meaningful deviations*: a +10 bpm RHR rule would flag about 20 days a year in my data. When is a change worth surfacing?
+- *Changing baselines*: training, travel, and routine shift what's normal. How can Fluent recognize when a baseline is no longer relevant?
+- *Context and recall*: what would people be comfortable sharing, and how could Fluent help them recall it?
+- *False patterns*: more history creates more opportunities for coincidence. How can Fluent prevent hypotheses from reading as conclusions?
 
 **Designing boundaries for AI** (design implications, not built)
 - May propose: comparable patterns from personal history; questions that distinguish possible explanations; language from authored templates
@@ -206,18 +206,18 @@ Its findings describe one body, one life, and one person's relationship to their
 
 Primary research then tested those questions against other people's experiences.
 
-The resulting system is therefore less about predicting what a body will do and more about exploring **how people interpret signals about their own bodies — and what happens when those signals conflict with what they already believe.**
+The resulting system is therefore less about predicting what a body will do and more about exploring **how people interpret signals about their own bodies, and what happens when those signals conflict with what they already believe.**
 
 ---
 
 ## Case study structure
 
-1. **The problem** — measurement is not the same as understanding
-2. **What self-study revealed** — patterns that surfaced from nearly five years of data
-3. **The data behind it** — sources, processing, baselines, and limitations
-4. **Primary research** — participants, methodology, and assumption mapping
-5. **The demo** — how research findings changed the system
-6. **Reflection** — what Fluent still cannot know and the questions worth pursuing next
+1. **The problem**: measurement is not the same as understanding
+2. **What self-study revealed**: patterns that surfaced from nearly five years of data
+3. **The data behind it**: sources, processing, baselines, and limitations
+4. **Primary research**: participants, methodology, and assumption mapping
+5. **The demo**: how research findings changed the system
+6. **Reflection**: what Fluent still cannot know and the questions worth pursuing next
 
 ---
 

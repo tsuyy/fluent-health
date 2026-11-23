@@ -1,6 +1,6 @@
-/* ---- :root — replace lines 1–46 ---- */
+/* ---- :root - replace lines 1–46 ---- */
 :root {
-  /* Base — unchanged */
+  /* Base - unchanged */
   --bg:           #0F0F0E;
   --bg-card:      #141415;
   --bg-raised:    #1111117c;
@@ -10,14 +10,14 @@
   --text-secondary: #d2d1d1;
   --text-tertiary:  #adadad;
  
-  /* Accent — primary blue */
+  /* Accent - primary blue */
   --accent:         #0681fc;
   --accent-dim:     rgba(6, 129, 252, 0.12);
   --accent-dark:    #0559c4;
   --accent-subtle:  rgba(6, 129, 252, 0.06);
   --accent-70:      rgba(6, 129, 252, 0.7);
 
-  /* Data signals — red retired site-wide. Below-baseline / wrong /
+  /* Data signals - red retired site-wide. Below-baseline / wrong /
      overturned now share one pink; positive stays green; the finding
      tags and "emerged" category share lime. */
   --recovery:       #27C48A;
@@ -30,7 +30,7 @@
   --lime-60:        rgba(171, 232, 74, 0.6);
   --neutral:        #888780;
  
-  /* Finding tags — consistent lime across A/B/C, per your "maybe
+  /* Finding tags - consistent lime across A/B/C, per your "maybe
      lime" call. Token names unchanged so existing HTML needs no edits. */
   --finding-a:      var(--accent);
   --finding-a-dim:  var(--accent-dim);
@@ -39,7 +39,7 @@
   --finding-c:      var(--accent);
   --finding-c-dim:  var(--accent-dim);
  
-  /* Framework layers — unchanged, already blue/green/lime, no red here */
+  /* Framework layers - unchanged, already blue/green/lime, no red here */
   --fw-outer:       rgba(4, 65, 126, 0.07);
   --fw-outer-border:#0681fc;
   --fw-mid:         rgba(11, 53, 37, 0.08);
@@ -595,7 +595,7 @@ footer .container { display: flex; justify-content: space-between; align-items: 
 }
 .am-tier-label:first-of-type { margin-top: 0; }
 
-/* Pill tags — one per assumption category */
+/* Pill tags - one per assumption category */
 .am-tag-pill {
   display: inline-block;
   font-size: 13px;
@@ -697,7 +697,7 @@ footer .container { display: flex; justify-content: space-between; align-items: 
 }
 
 
-/* Hero provocation stat — visually separated from the data-scale
+/* Hero provocation stat - visually separated from the data-scale
    stats above it */
 .hero-provocation {
   margin-top: 8px;
@@ -722,7 +722,7 @@ footer .container { display: flex; justify-content: space-between; align-items: 
   border-left: 2px solid var(--accent);
 }
 
-/* am-status — same shape as the old pc-status, renamed to match
+/* am-status - same shape as the old pc-status, renamed to match
    the assumption-map card class prefix */
 .am-status {
   display: block;
