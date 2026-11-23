@@ -181,11 +181,32 @@ if (vo2Canvas && window.Chart) {
    Labels are neutral (activities only); no private context ships in this file.
 ============================================================ */
 
-const FEVER_ARC = {"meta":{"range":"2026-02-08 to 2026-03-01","baseline":"mean of the previous 30 nights (at least 14 readings), scored night excluded","wrist_after_hot_room_plus_run":{"others_median_c":0.16,"others_n":8,"feb10_occasion_c":1.46},"caption":"Baseline = mean of the previous 30 days, excluding the day scored (at least 14 readings). Median +0.2° = 8 other occasions of a 60-minute hot class followed by a run the next day. Exploratory: found after looking at the data. One person; data through the Oct 2026 export."},"bands":[{"id":"presumed","label":"Presumed deviation","from":"2026-02-11","to":"2026-02-12"},{"id":"fever","label":"Fever","from":"2026-02-24","to":"2026-02-25"}],"days":[{"date":"2026-02-08","excluded":false,"hrv_dev":-14.0,"rhr_dev":4.3,"wrist_dev":0.42,"activities":[]},{"date":"2026-02-09","excluded":false,"hrv_dev":-3.1,"rhr_dev":-2.9,"wrist_dev":0.29,"activities":[]},{"date":"2026-02-10","excluded":false,"hrv_dev":-7.4,"rhr_dev":0.9,"wrist_dev":0.38,"activities":["Hot pilates, 60 min"]},{"date":"2026-02-11","excluded":false,"hrv_dev":-10.5,"rhr_dev":-1.9,"wrist_dev":1.03,"activities":["Run, 9.0 mi"]},{"date":"2026-02-12","excluded":false,"hrv_dev":-16.8,"rhr_dev":1.1,"wrist_dev":1.46,"activities":["Hot yoga, 47 min"]},{"date":"2026-02-13","excluded":false,"hrv_dev":-17.8,"rhr_dev":-1.1,"wrist_dev":-0.12,"activities":["Strength, 55 min"]},{"date":"2026-02-14","excluded":false,"hrv_dev":2.3,"rhr_dev":2.0,"wrist_dev":null,"activities":["Cycling, 43 min","Run, 5.2 mi"]},{"date":"2026-02-15","excluded":true,"hrv_dev":null,"rhr_dev":null,"wrist_dev":null,"activities":[]},{"date":"2026-02-16","excluded":true,"hrv_dev":null,"rhr_dev":null,"wrist_dev":null,"activities":[]},{"date":"2026-02-17","excluded":false,"hrv_dev":6.6,"rhr_dev":-5.3,"wrist_dev":-0.1,"activities":["Strength, 50 min"]},{"date":"2026-02-18","excluded":false,"hrv_dev":18.4,"rhr_dev":-5.2,"wrist_dev":0.06,"activities":[]},{"date":"2026-02-19","excluded":false,"hrv_dev":7.6,"rhr_dev":-7.9,"wrist_dev":-0.09,"activities":[]},{"date":"2026-02-20","excluded":false,"hrv_dev":-6.4,"rhr_dev":-2.6,"wrist_dev":0.55,"activities":[]},{"date":"2026-02-21","excluded":false,"hrv_dev":-13.7,"rhr_dev":18.4,"wrist_dev":null,"activities":["Run, 4.0 mi"]},{"date":"2026-02-22","excluded":false,"hrv_dev":-2.4,"rhr_dev":-6.2,"wrist_dev":-0.03,"activities":["Run, 5.0 mi"]},{"date":"2026-02-23","excluded":false,"hrv_dev":6.5,"rhr_dev":21.9,"wrist_dev":-0.45,"activities":[]},{"date":"2026-02-24","excluded":false,"hrv_dev":-29.5,"rhr_dev":34.1,"wrist_dev":null,"activities":["Skiing, 226 min"]},{"date":"2026-02-25","excluded":false,"hrv_dev":-29.9,"rhr_dev":22.0,"wrist_dev":2.49,"activities":["Skiing, 193 min"]},{"date":"2026-02-26","excluded":false,"hrv_dev":-20.1,"rhr_dev":13.1,"wrist_dev":null,"activities":["Skiing, 282 min"]},{"date":"2026-02-27","excluded":false,"hrv_dev":-10.0,"rhr_dev":-1.6,"wrist_dev":-0.19,"activities":["Skiing, 284 min"]},{"date":"2026-02-28","excluded":false,"hrv_dev":-5.8,"rhr_dev":5.4,"wrist_dev":-0.24,"activities":["Skiing, 196 min"]},{"date":"2026-03-01","excluded":false,"hrv_dev":12.7,"rhr_dev":1.0,"wrist_dev":-0.71,"activities":[]}],"callouts":[{"type":"wrist","date":"2026-02-11","value":1.03,"long":true},{"type":"wrist","date":"2026-02-12","value":1.46},{"type":"wrist","date":"2026-02-13","value":-0.12},{"type":"wrist","date":"2026-02-25","value":2.49},{"type":"hrv","date":"2026-02-18","value":18.4},{"type":"hrv","date":"2026-03-01","value":12.7},{"type":"avg","from":"2026-02-11","to":"2026-02-12","value":-13.7},{"type":"avg","from":"2026-02-24","to":"2026-02-25","value":-29.7},{"type":"activity","date":"2026-02-08","label":"day after a long run"},{"type":"activity","date":"2026-02-10","label":"hot pilates"},{"type":"activity","date":"2026-02-11","label":"long run"},{"type":"activity","date":"2026-02-12","label":"hot yoga"},{"type":"note","date":"2026-02-24","label":"No overnight sleep episode recorded this night"},{"type":"excluded","from":"2026-02-15","to":"2026-02-16","label":"travel days excluded"}]};
+const FEVER_ARC = {"meta":{"range":"2026-02-08 to 2026-03-01","baseline":"mean of the previous 30 nights (at least 14 readings), scored night excluded","wrist_after_hot_room_plus_run":{"others_median_c":0.16,"others_n":8,"feb10_occasion_c":1.46},"caption":"Baseline = mean of the previous 30 days, excluding the day scored (at least 14 readings). Median +0.2° = 8 other occasions of a 60-minute hot class followed by a run the next day. Exploratory: found after looking at the data. One person; data through the Oct 2026 export."},"bands":[{"id":"presumed","label":"Presumed warning","from":"2026-02-11","to":"2026-02-13"},{"id":"fever","label":"Fever","from":"2026-02-24","to":"2026-02-25"}],"days":[{"date":"2026-02-08","excluded":false,"hrv_dev":-14.0,"rhr_dev":4.3,"wrist_dev":0.42,"activities":[]},{"date":"2026-02-09","excluded":false,"hrv_dev":-3.1,"rhr_dev":-2.9,"wrist_dev":0.29,"activities":[]},{"date":"2026-02-10","excluded":false,"hrv_dev":-7.4,"rhr_dev":0.9,"wrist_dev":0.38,"activities":["Hot pilates, 60 min"]},{"date":"2026-02-11","excluded":false,"hrv_dev":-10.5,"rhr_dev":-1.9,"wrist_dev":1.03,"activities":["Run, 9.0 mi"]},{"date":"2026-02-12","excluded":false,"hrv_dev":-16.8,"rhr_dev":1.1,"wrist_dev":1.46,"activities":["Hot yoga, 47 min"]},{"date":"2026-02-13","excluded":false,"hrv_dev":-17.8,"rhr_dev":-1.1,"wrist_dev":-0.12,"activities":["Strength, 55 min"]},{"date":"2026-02-14","excluded":false,"hrv_dev":2.3,"rhr_dev":2.0,"wrist_dev":null,"activities":["Cycling, 43 min","Run, 5.2 mi"]},{"date":"2026-02-15","excluded":true,"hrv_dev":null,"rhr_dev":null,"wrist_dev":null,"activities":[]},{"date":"2026-02-16","excluded":true,"hrv_dev":null,"rhr_dev":null,"wrist_dev":null,"activities":[]},{"date":"2026-02-17","excluded":false,"hrv_dev":6.6,"rhr_dev":-5.3,"wrist_dev":-0.1,"activities":["Strength, 50 min"]},{"date":"2026-02-18","excluded":false,"hrv_dev":18.4,"rhr_dev":-5.2,"wrist_dev":0.06,"activities":[]},{"date":"2026-02-19","excluded":false,"hrv_dev":7.6,"rhr_dev":-7.9,"wrist_dev":-0.09,"activities":[]},{"date":"2026-02-20","excluded":false,"hrv_dev":-6.4,"rhr_dev":-2.6,"wrist_dev":0.55,"activities":[]},{"date":"2026-02-21","excluded":false,"hrv_dev":-13.7,"rhr_dev":18.4,"wrist_dev":null,"activities":["Run, 4.0 mi"]},{"date":"2026-02-22","excluded":false,"hrv_dev":-2.4,"rhr_dev":-6.2,"wrist_dev":-0.03,"activities":["Run, 5.0 mi"]},{"date":"2026-02-23","excluded":false,"hrv_dev":6.5,"rhr_dev":21.9,"wrist_dev":-0.45,"activities":[]},{"date":"2026-02-24","excluded":false,"hrv_dev":-29.5,"rhr_dev":34.1,"wrist_dev":null,"activities":["Skiing, 226 min"]},{"date":"2026-02-25","excluded":false,"hrv_dev":-29.9,"rhr_dev":22.0,"wrist_dev":2.49,"activities":["Skiing, 193 min"]},{"date":"2026-02-26","excluded":false,"hrv_dev":-20.1,"rhr_dev":13.1,"wrist_dev":null,"activities":["Skiing, 282 min"]},{"date":"2026-02-27","excluded":false,"hrv_dev":-10.0,"rhr_dev":-1.6,"wrist_dev":-0.19,"activities":["Skiing, 284 min"]},{"date":"2026-02-28","excluded":false,"hrv_dev":-5.8,"rhr_dev":5.4,"wrist_dev":-0.24,"activities":["Skiing, 196 min"]},{"date":"2026-03-01","excluded":false,"hrv_dev":12.7,"rhr_dev":1.0,"wrist_dev":-0.71,"activities":[]}],"callouts":[{"type":"wrist","date":"2026-02-11","value":1.03,"long":true},{"type":"wrist","date":"2026-02-12","value":1.46},{"type":"wrist","date":"2026-02-13","value":-0.12},{"type":"wrist","date":"2026-02-25","value":2.49},{"type":"hrv","date":"2026-02-18","value":18.4},{"type":"hrv","date":"2026-03-01","value":12.7},{"type":"avg","from":"2026-02-11","to":"2026-02-13","value":-15.0},{"type":"avg","from":"2026-02-24","to":"2026-02-25","value":-29.7},{"type":"activity","date":"2026-02-08","label":"day after a long run"},{"type":"activity","date":"2026-02-10","label":"hot pilates"},{"type":"activity","date":"2026-02-11","label":"long run"},{"type":"activity","date":"2026-02-12","label":"hot yoga"},{"type":"note","date":"2026-02-24","label":"No overnight sleep episode recorded this night"},{"type":"excluded","from":"2026-02-15","to":"2026-02-16","label":"travel days excluded"}]};
 
 // Shared layout for the fever-arc chart (demo React + site vanilla JS render the same primitives).
 // Returns { prims, geom }. prims: [{ t:'rect'|'line'|'text'|'path', ...attrs }]
 // Data shape: { days:[{date,hrv_dev,rhr_dev,wrist_dev,excluded,activities}], bands:[{id,label,from,to}], callouts:[...] }
+
+// Two readings of the same days: how I interpreted them in May, and the October re-audit.
+const FEVER_VIEWS = {
+  may: {
+    bands: [
+      { id: 'warn1', label: '1st warning', from: '2026-02-11', to: '2026-02-13' },
+      { id: 'recovery', label: 'Apparent recovery', from: '2026-02-17', to: '2026-02-19' },
+      { id: 'warn2', label: '2nd warning', from: '2026-02-21', to: '2026-02-23' },
+      { id: 'fever', label: 'Fever', from: '2026-02-24', to: '2026-02-25' },
+    ],
+    callouts: FEVER_ARC.callouts.filter((c) => c.type !== 'activity'),
+    caption: 'As I read it in May: a first warning, an apparent recovery, a second warning, then the fever. Hover or tap a day for resting heart rate and wrist temperature. Baseline = mean of the previous 30 days, excluding the day scored (at least 14 readings).',
+  },
+  oct: {
+    bands: FEVER_ARC.bands,
+    callouts: FEVER_ARC.callouts,
+    caption: FEVER_ARC.meta.caption,
+  },
+}
+let fvView = 'may'
+const fvData = () => ({ days: FEVER_ARC.days, bands: FEVER_VIEWS[fvView].bands, callouts: FEVER_VIEWS[fvView].callouts })
 
 const FV_PINK = '#c450e8'
 const FV_BLUE = '#0681fc'
@@ -226,7 +247,7 @@ function fvLayout({ days, bands, callouts }, { width, height, compact }) {
     const fever = b.id === 'fever'
     prims.push({
       t: 'rect', x: x0, y: m.t, w: x1 - x0, h: plotH,
-      fill: fever ? 'rgba(196,80,232,0.16)' : 'rgba(255,255,255,0.045)',
+      fill: fever ? 'rgba(196,80,232,0.16)' : b.id === 'recovery' ? 'rgba(6,129,252,0.12)' : 'rgba(255,255,255,0.045)',
       stroke: fever ? 'none' : 'rgba(255,255,255,0.4)', dash: null, rx: 2,
       key: `band-${b.id}`,
     })
@@ -317,7 +338,7 @@ function renderChart(container) {
   container.innerHTML = ''
   const width = container.clientWidth || 700
   const height = width < 560 ? 280 : 320
-  const { prims, geom } = fvLayout(FEVER_ARC, { width, height, compact: false })
+  const { prims, geom } = fvLayout(fvData(), { width, height, compact: false })
   const days = FEVER_ARC.days
   const svg = el('svg', {
     width: '100%', height, viewBox: `0 0 ${width} ${height}`,
@@ -384,8 +405,17 @@ function initFeverArc() {
   const wrap = document.getElementById('fvChartWrap')
   if (!wrap) return
   const cap = document.getElementById('fvCaption')
-  if (cap) cap.textContent = FEVER_ARC.meta.caption
+  const setCaption = () => { if (cap) cap.textContent = FEVER_VIEWS[fvView].caption }
+  setCaption()
   renderChart(wrap)
+  document.querySelectorAll('.fv-view').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      fvView = btn.dataset.view
+      document.querySelectorAll('.fv-view').forEach((b) => b.classList.toggle('is-active', b === btn))
+      setCaption()
+      renderChart(wrap)
+    })
+  })
 
   let resizeTimer
   window.addEventListener('resize', () => {

@@ -26,7 +26,7 @@ The research changed the design substantially — from explaining health metrics
 
 Nearly five years of longitudinal data surfaced patterns that were invisible at the level of individual measurements:
 
-- **A fever-arc finding I withdrew** — in May 2026 an AI-assisted analysis said my watch detected illness 13 days before a fever, and I published it without testing it. I withdrew it on Oct 28, 2026 after re-auditing it against my own history, the same wrist-temperature and HRV signals also fit a hot-room class plus a long run, and I could not rule illness in or out. A pattern isn't an explanation.
+- **A fever-arc finding I withdrew** — in May 2026 an AI-assisted analysis connected small early changes in my HRV and wrist temperature (resting heart rate unchanged, no symptoms) to a fever that followed nearly two weeks later, read them as "13 days of warning," and I published it as "My watch knew. I didn't." without testing it. I withdrew it on Oct 28, 2026 after re-auditing it against my own history, the same wrist-temperature and HRV signals also fit a hot-room class plus a long run, and I could not rule illness in or out. A pattern isn't an explanation.
 - **Tennis as the strongest recovery signal in this dataset** — across 39 sessions, HRV peaked two days after tennis at **+4.2ms above the mean of the previous 30 nights**.
 - **Nearly five years of change, with an unresolved cause** — Apple’s VO2 max estimate and my resting heart rate both improved over nearly five years, but my training, the workouts the estimate draws on, and my watch changed over the same period, so I can't separate the cause.
 
@@ -36,12 +36,27 @@ A sample size of one could show me what happened to my body. It could not tell m
 
 ---
 
+## The initial mental model
+
+The fever arc showed me how much I could infer from wearable data, and how much those signals left unexplained. That led to an initial model: an **interpretive layer** drawing on three sources of information to make personal health data easier to understand.
+
+| Source | What it offers |
+|---|---|
+| **Passive sensing** | Continuous physiological and behavioral signals (RHR, HRV, sleep, activity). Reveal changes and patterns over time. |
+| **Periodic clinical measurements** | Detailed but intermittent snapshots (cholesterol, cortisol, fasting insulin). Another perspective on physiological health, with limited visibility between measurements. |
+| **Lived context** | Personal experiences around observed changes (training, travel, sleep disruption, stress). Help explore what might relate to observed changes. |
+
+Each source feeds the interpretive layer, which was meant to produce clearer health insights. At the time I focused on what these connections could reveal, not on how reliable the resulting interpretations were. Research later complicated this model.
+
+---
+
 ## Primary research
 
 I conducted **12 research sessions with 13 people**:
 
 - **10 participants** across health-engaged wearable users in their 30s–40s and retired adults 60+ focused on maintaining specific capabilities
 - **3 clinical experts** — an ICU nurse and two anesthesiologists
+- Seven of the ten generative participants also took part in a **concept probe**
 - One participant session included two participants together, resulting in **9 participant sessions involving 10 participants**
 
 Generative interviews explored how people currently make sense of their health data, what they trust, and how they relate physiological information to their lived experience.
@@ -52,15 +67,17 @@ Expert interviews examined questions around personal baselines, signal confidenc
 
 ## What research changed
 
-Research didn't simply validate the assumptions behind Fluent. It forced several of them to change.
+I thought the challenge was delivering clearer insights. Research showed that interpretation is more nuanced: meaningful interpretation depends not only on what the data reveals, but also on personal relevance, lived experience, and people's ability to question what the system tells them.
+
+I started with ten assumptions. One held, six were reframed, and three were overturned. These had the greatest impact on the design:
 
 ### Answer-first → Question-first
 
 I initially imagined Fluent interpreting the data and telling the user what it meant.
 
-Participants showed how easily an interpretation can be dismissed when it conflicts with felt experience.
+Participants showed how easily an interpretation can be dismissed when it conflicts with felt experience. Concept testing added to this: 3 of 7 participants wanted to check a claim against how they felt.
 
-**Fluent now leads with an observation, then invites reflection and verification rather than delivering a verdict.**
+**Fluent now leads with an observation, then invites reflection and verification rather than delivering a verdict: observation → interpretation ↔ verification, with optional context at any point.**
 
 ### Data literacy → Personal relevance
 
@@ -76,9 +93,17 @@ Research showed that even highly sophisticated users can ask:
 
 I initially treated annotation as a UX-friction problem: make it fast enough that people will do it.
 
-Research suggested the deeper issue was ownership. People already record meaningful context elsewhere; Fluent should not require them to become full-time data annotators.
+Research suggested the deeper issue was ownership. Participants already recorded parts of their lives in other tools, from bedtime journals to running notes. The barrier wasn't how much effort annotation took, but whether it felt self-directed or done for the system.
 
-**Passive data comes first. Annotation enriches the interpretation but never gatekeeps it.**
+**Annotation is a personal record the system can draw on, not a form to be filled. Passive data comes first; context enriches interpretation but never gatekeeps it.**
+
+### One voice → Felt competence by domain
+
+I assumed people generally prefer understanding over being told what to do.
+
+It depends on the domain and on trust. The same person was capable on running and lost on HRV. One participant wanted direction, but only with the reasoning shown; another fully understood her readiness score and ran anyway.
+
+**Design implication, not built: voice calibrates per domain, and the prototype shows its reasoning chain. How the system infers which mode someone is in is still unsolved.**
 
 ### One long-term frame → Different future selves
 
@@ -119,6 +144,24 @@ Fluent combines:
 | Adaptive voice by health domain | Informed by research, not built |
 
 The prototype tests how an interpretation should be presented, not whether a model can produce a good one. It is a **pull-based exploration tool**: users navigate to their data and explore what Fluent notices.
+
+---
+
+## Beyond the prototype
+
+Fluent explores a different role for AI in personal health: not to tell people what their data means, but to help them investigate what might explain it. The goal is better-informed questions, not more confident answers.
+
+**Open questions**
+- *Meaningful deviations* — a +10 bpm RHR rule would flag about 20 days a year in my data. When is a change worth surfacing?
+- *Changing baselines* — training, travel, and routine shift what's normal. How can Fluent recognize when a baseline is no longer relevant?
+- *Context and recall* — what would people be comfortable sharing, and how could Fluent help them recall it?
+- *False patterns* — more history creates more opportunities for coincidence. How can Fluent prevent hypotheses from reading as conclusions?
+
+**Designing boundaries for AI** (design implications, not built)
+- May propose: comparable patterns from personal history; questions that distinguish possible explanations; language from authored templates
+- May not: diagnose or declare a cause; make claims without supporting evidence; override the user's experience
+
+**Where I'd take it next** (design implications, not built): timely prompts that draw on calendar and workouts with permission; ways to recover missing context without invasive data sources; user testing of whether people can follow, question, and correct the loop.
 
 ---
 

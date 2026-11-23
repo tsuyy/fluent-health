@@ -85,52 +85,56 @@
         <p>This became the question behind Fluent: <strong>what would an interpretive 
           layer need to do to make longitudinal health data meaningful without 
           turning ambiguous signals into definitive explanations?</strong></p> 
-        <p>I began with a simple hypothesis: connect physiological signals to personal 
-          baseline and lived context, then help people explore the relationship between the two. 
-          I didn't yet know whether that model would hold for anyone besides me.</p>
+        <p>The fever arc (Finding A, below) showed me how much I could infer from
+          wearable data, and how much those signals left unexplained. I began thinking about
+          what else might help me understand these patterns: not just continuous wearable
+          signals, but also periodic clinical measurements and the context of everyday life.
+          That shaped my initial mental model: an interpretive layer connecting three sources
+          of information to make personal health data easier to understand. At the time, I
+          focused on what those connections could reveal, not on how reliable the resulting
+          interpretations were. I didn't yet know whether the model would hold for anyone
+          besides me.</p>
           <p>The goal was not to tell people how to live. It was to explore whether technology 
             could help people see patterns, ask better questions, and understand how their current 
             choices relate to the life they want—without pretending to understand them 
             better than they understand themselves.</p>
     </div>
 
-    <!-- Three-layer framework -->
+    <!-- Initial mental model: three sources feeding one interpretive layer -->
     <div class="framework fade-in">
-      <div class="fw-label">Initial mental model: What each source can — and cannot — tell you</div>
+      <div class="fw-label">Initial mental model: three sources, one interpretive layer</div>
       <p style="font-size: 14px; color: var(--text-tertiary); max-width: 640px; margin-bottom: 20px;">
         This was the initial mental model I started with—not a framework I assumed was correct. Research later complicated this model.
       </p>
-      <div class="fw-layers">
-        <div class="fw-layer fw-outer">
+      <div class="fw-sources">
+        <div class="fw-source fw-passive">
           <div class="fw-layer-title">Passive sensing</div>
-          <div class="fw-layer-sub">Continuous · objective · contextless</div>
-          <div class="fw-layer-knows">Knows: HRV, HR, sleep, steps</div>
-          <div class="fw-layer-cant">Cannot know: why the signal changed</div>
-          <div class="fw-inner">
-            <div class="fw-layer fw-mid">
-              <div class="fw-layer-title">Periodic clinical</div>
-              <div class="fw-layer-sub">Precise · validated · temporally sparse</div>
-              <div class="fw-layer-knows">Knows: LDL, cortisol, ApoB —
-              precisely, at a moment in time</div>
-              <div class="fw-layer-cant">Cannot know: the days around
-              the draw</div>
-              <div class="fw-inner">
-                <div class="fw-layer fw-core">
-                  <div class="fw-layer-title">Lived context</div>
-                  <div class="fw-layer-sub">Personal · experiential ·
-                  incomplete</div>
-                  <div class="fw-layer-knows">Knows: travel,
-                  jet-lag, late nights, mental stress</div>
-                  <div class="fw-layer-cant">Do not necessarily know: how that relates to the signals</div>
-                  <div class="fw-center">
-                    <div class="fw-center-title">Interpretive layer</div>
-                    <div class="fw-center-sub">Connects signals — doesn't declare truth</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="fw-layer-sub">Continuous physiological and behavioral signals</div>
+          <div class="fw-layer-ex">Resting heart rate (RHR), heart rate variability (HRV), sleep, activity</div>
+          <div class="fw-layer-role">Reveal changes and patterns over time.</div>
         </div>
+        <div class="fw-source fw-clinical">
+          <div class="fw-layer-title">Periodic clinical measurements</div>
+          <div class="fw-layer-sub">Detailed but intermittent snapshots</div>
+          <div class="fw-layer-ex">Cholesterol, cortisol, fasting insulin</div>
+          <div class="fw-layer-role">Add another perspective on physiological health over time. Offer limited visibility between measurements.</div>
+        </div>
+        <div class="fw-source fw-lived">
+          <div class="fw-layer-title">Lived context</div>
+          <div class="fw-layer-sub">Personal experiences around observed changes</div>
+          <div class="fw-layer-ex">Training, travel, sleep disruption, stress</div>
+          <div class="fw-layer-role">Help explore what might relate to observed changes.</div>
+        </div>
+      </div>
+      <div class="fw-arrows" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span></div>
+      <div class="fw-node fw-interp">
+        <div class="fw-center-title">Interpretive layer</div>
+        <div class="fw-center-sub">Connects relevant information across sources and time to explore possible relationships between signals and lived experience.</div>
+      </div>
+      <div class="fw-arrows fw-arrows-one" aria-hidden="true"><span>↓</span></div>
+      <div class="fw-node fw-outcome">
+        <div class="fw-center-title">Clearer health insights</div>
+        <div class="fw-center-sub">The intended outcome of the initial model. Research later complicated this model.</div>
       </div>
     </div>
 
@@ -158,28 +162,50 @@
     Finding A
   </div>
   <h3>The fever arc, withdrawn</h3>
-  <p>In May 2026, when I first explored my own data, an AI-assisted
-  analysis told me my watch had detected illness 13 days before a fever:
-  my wrist temperature and HRV had shifted together, with no symptoms. I
-  never tested that claim. I only retraced the days around the fever and
-  concluded I had pushed my immune system too hard. Then I published it.</p>
-  <p>I re-audited it against my own history and withdrew the finding on
-  Oct 28, 2026. After a hot-room
-  class and a run the next day, my wrist temperature was usually near baseline (median about +0.2°, 8 other occasions). The night after the Feb 11 run it was about +1.5° above. My HRV dip fits the
-  first two runs over 8 miles, four days apart. My resting heart rate
-  didn't move. I couldn't rule illness in or out.</p>
+  <h4 class="fa-sub">May 2026: the original interpretation</h4>
+  <p class="fa-claim">“13 days of warning before a fever.”</p>
+  <p>In May 2026, while parsing my wearable data and exploring patterns across
+  different signals, I used AI-assisted analysis to connect changes in my physiology
+  with a fever that followed nearly two weeks later.</p>
+  <p>I examined three signals: resting heart rate (RHR), heart rate variability (HRV),
+  and wrist temperature. On February 11, HRV had dropped 10 ms below my personal baseline
+  and wrist temperature had risen 1.03°C above baseline. RHR remained largely unchanged,
+  and I had no symptoms.</p>
+  <p>Neither early deviation seemed alarming on its own. But together, the analysis
+  connected the two to the fever that followed and read them as signs of an emerging
+  illness. I trusted the interpretation and published it as a finding:
+  <strong>“My watch knew. I didn't.”</strong></p>
+  <p>Looking back, I realized how quickly a plausible pattern could become a definitive
+  explanation. I had connected earlier signals to the fever that followed without
+  adequately examining what else might explain them.</p>
 
   <div class="fv" id="fv">
+    <div class="fv-views" role="group" aria-label="Chart view">
+      <button type="button" class="fv-view is-active" data-view="may">As I read it in May</button>
+      <button type="button" class="fv-view" data-view="oct">After revisiting it</button>
+    </div>
     <div class="fv-chart-wrap" id="fvChartWrap"></div>
     <div class="fv-legend">
       <span><i class="fv-swatch fv-swatch-below"></i> HRV below baseline</span>
       <span><i class="fv-swatch fv-swatch-above"></i> HRV above baseline</span>
       <span><i class="fv-swatch fv-swatch-excl"></i> Travel days excluded (Feb 15–16)</span>
-      <span><i class="fv-swatch fv-swatch-win"></i> Presumed deviation window</span>
+      <span><i class="fv-swatch fv-swatch-win"></i> Highlighted window</span>
       <span><i class="fv-swatch fv-swatch-dot"></i> Day with more detail (hover or tap)</span>
     </div>
     <p class="fv-caption" id="fvCaption"></p>
   </div>
+
+  <h4 class="fa-sub">October 2026: revisiting the data</h4>
+  <p>After a hot class and a long run, my wrist temperature was usually near baseline
+  (median +0.2°C across eight earlier class-and-run pairs). On February 11 it was +1.03°C,
+  and about +1.5°C the night after the run. My HRV dip fits the first two runs over 8 miles,
+  four days apart. RHR stayed flat on February 11–13, and both RHR and HRV returned to or
+  moved past baseline by February 17–19.</p>
+  <p>RHR rose again on February 21 and 23, following a late night and a travel day. I couldn't
+  determine whether these changes reflected early illness or those events.</p>
+  <p><strong>What changed.</strong> The early signals could not be confidently linked to the
+  illness that followed. I withdrew the 13-day warning claim on Oct 28, 2026. The data
+  neither confirmed nor ruled out illness.</p>
 
   <p class="fv-lesson">
     <strong>A pattern isn't an explanation.</strong> The same signals fit
@@ -431,7 +457,7 @@
       </div>
       <div>
         <h3>Who I talked to</h3>
-        <p>Ten generative participants across two primary profiles —
+        <p>Ten generative participants (seven of whom also took part in a concept probe) across two primary profiles —
         health-engaged wearable users in their 30s–40s, and adults 60+
         focused on maintaining specific capabilities. Participants' health
         circumstances varied. Three clinical experts: an ICU nurse and two
@@ -457,7 +483,9 @@
     <div class="assumption-map fade-in">
       <div class="am-label">From assumptions to design decisions</div>
       <p style="font-size: 14px; color: var(--text-secondary); max-width: 640px; margin-bottom: 28px; line-height: 1.7;">
-        Research didn't just confirm or reject the assumptions Fluent
+        I thought the challenge was delivering clearer insights. Research showed that interpretation
+        is more nuanced: it depends not only on what the data reveals, but also on personal relevance,
+        lived experience, and people's ability to question what the system tells them. Research didn't just confirm or reject the assumptions Fluent
         started with — it revealed where the mental model behind them
         was too simple, and forced the product to change.
       </p>
@@ -470,15 +498,15 @@
           <h3>Answer-first → Question-first</h3>
           <div class="am-card2-row">
             <div class="am-card2-label">I thought</div>
-            <p>If Fluent interpreted the data correctly, it should say so directly.</p>
+            <p>If Fluent identifies a meaningful pattern, presenting the interpretation directly will help people understand what their data is showing.</p>
           </div><br/>
           <div class="am-card2-row">
             <div class="am-card2-label">Research showed</div>
-            <p>"If it matches what I'm feeling, I would be a little concerned. But if I'm not feeling those things, I tend to ignore it because I'm fine." When an interpretation conflicts with how someone feels, they may dismiss it.</p>
+            <p>"If it matches what I'm feeling, I would be a little concerned. But if I'm not feeling those things, I tend to ignore it because I'm fine." When an interpretation conflicts with how someone feels, they tend to dismiss it.</p>
           </div><br/>
           <div class="am-card2-row">
             <div class="am-card2-label">Design implication</div>
-            <p>Observation → interpretation → verification flow, plus optional context. Interpretation stays contestable and is never presented as a verdict.</p>
+            <p>Observation → interpretation ↔ verification flow, plus optional context. Interpretation stays contestable and is never presented as a verdict.</p>
           </div>
           <span class="am-status built">Built — see the demo below</span>
         </div>
@@ -488,7 +516,7 @@
           <h3>Data literacy → Personal relevance</h3>
           <div class="am-card2-row">
             <div class="am-card2-label">I thought</div>
-            <p>Clearer insights would close the understanding gap.</p>
+            <p>Clearer interpretation is what people need to make sense of the health data they already have.</p>
           </div><br/>
           <div class="am-card2-row">
             <div class="am-card2-label">Research showed</div>
@@ -506,15 +534,15 @@
           <h3>Annotation friction → Annotation ownership</h3>
           <div class="am-card2-row">
             <div class="am-card2-label">I thought</div>
-            <p>Annotation just needed to be fast — thirty seconds, on a significant day.</p>
+            <p>Annotation needed to be quick and easy — around 30 seconds on a significant day.</p>
           </div><br/>
           <div class="am-card2-row">
             <div class="am-card2-label">Research showed</div>
-            <p>Every participant already annotates something elsewhere (cycle apps, bedtime journals, running notes). One resisted being asked to track by an app, yet journaled on their own. Speed was never the barrier; ownership was.</p>
+            <p>Participants already recorded parts of their lives in other tools, from bedtime journals to running notes. The barrier wasn't how much effort annotation took, but whether it felt self-directed or done for the system.</p>
           </div><br/>
           <div class="am-card2-row">
             <div class="am-card2-label">Design implication</div>
-            <p>Passive data comes first; annotation enriches, but never gatekeeps.</p>
+            <p>Treat annotation as a personal record the system can draw on, not a form to be filled. Passive data comes first; context enriches interpretation but never gatekeeps it.</p>
           </div><br/>
           <span class="am-status built">Built — see the demo below</span>
         </div>
@@ -524,17 +552,17 @@
           <h3>One voice → Felt competence by domain</h3>
           <div class="am-card2-row">
             <div class="am-card2-label">I thought</div>
-            <p>People generally prefer interpretation over direct instruction.</p>
+            <p>People generally prefer understanding over being told what to do.</p>
           </div><br/>
           <div class="am-card2-row">
             <div class="am-card2-label">Research showed</div>
-            <p>The same person is capable on running, lost on HRV — sometimes even overriding a signal they fully understand.</p>
+            <p>It depends on the domain and on trust. The same person was capable on running and lost on HRV. One participant wanted direction, but only with the reasoning shown. Another fully understood her readiness score and ran anyway.</p>
           </div><br/>
           <div class="am-card2-row">
             <div class="am-card2-label">Design implication</div>
-            <p>Voice calibrates per domain — how the system infers which mode is still unsolved.</p>
+            <p>Voice calibrates per domain, and the prototype shows its reasoning chain. How the system infers which mode someone is in is still unsolved.</p>
           </div>
-          <span class="am-status not-built">Validated framework — adaptive voice not yet built</span>
+          <span class="am-status not-built">Not prototyped — adaptive voice not yet built</span>
         </div>
 
       </div>
@@ -631,6 +659,13 @@
         The same system is adapted to different amounts of data, life stages, 
         and relationships to health.
       </p>
+      <p class="fade-in" style="max-width: 640px; margin-bottom: 32px;">
+        The question that shaped it: <strong>what should happen between detecting a pattern and
+        calling it an insight?</strong> I shifted Fluent from simply surfacing patterns to supporting
+        an ongoing process of interpretation and verification. Rather than treating an AI-generated
+        interpretation as the endpoint, Fluent makes it something people can actively engage with:
+        they can confirm it, question it, or refine it against their own data and experience.
+      </p>
 
       <div class="il fade-in">
         <div class="il-label">The insight loop · research-informed interaction model</div>
@@ -642,7 +677,7 @@
               <p class="il-role">Surface a notable change or pattern.</p>
               <div class="il-ex">
                 <div class="il-ex-label">In Fluent, Feb 11–12</div>
-                <p>On Feb 11–12, two nights in a row, your wrist temperature ran above baseline: +1.0° and +1.5°. HRV was 11–17 ms lower. Resting heart rate didn't move.</p>
+                <p>On Feb 11–12, two nights in a row, your wrist temperature ran above baseline: +1.03° and +1.5°. HRV was 11–17 ms lower. Resting heart rate didn't move.</p>
                 <p class="il-def">Wrist temperature: how warm your skin runs while you sleep. HRV: how much the timing between heartbeats varies. Lower HRV can be associated with strain, poor sleep, or illness.</p>
               </div>
             </div>
@@ -652,7 +687,7 @@
               <p class="il-role">Explain what the pattern may indicate and show the reasoning, without presenting it as a definitive verdict.</p>
               <div class="il-ex">
                 <div class="il-ex-label">In Fluent</div>
-                <p>You did a 60-minute hot class on Feb 10 and ran 9 miles on Feb 11. After a hot class and a run the next day, your wrist temperature was usually near baseline (median about +0.2°, 8 other occasions). The night after your Feb 11 run it was about +1.5° above. The HRV dip fits your first two runs over 8 miles, four days apart.</p>
+                <p>You did a 60-minute hot class on Feb 10 and ran 9 miles on Feb 11. Across eight other hot-class-and-run occasions, wrist temperature was typically close to baseline (median +0.2°C). This time, it was about +1.5°C above baseline. Your HRV dip also coincided with your first two runs over 8 miles, four days apart. These patterns offer possible context, but don't establish what caused the changes.</p>
                 <p class="il-def">Baseline = mean of the previous 30 nights, excluding the night scored. Exploratory, one person, data through Oct 2026 (details in the fever chart above).</p>
               </div>
             </div>
@@ -665,6 +700,7 @@
                 <p>Looking back at Feb 11–12, changes like these can occur alongside feeling run down, restless sleep, or feeling unusually warm. You may not have noticed anything. How did those days feel?</p>
                 <div class="il-chips"><span class="il-chip">I don't remember</span><span class="il-chip">Nothing unusual</span><span class="il-chip">Run down</span><span class="il-chip">Restless sleep</span><span class="il-chip">Warm at night</span><span class="il-chip">Body aches</span></div>
               </div>
+              <p class="il-side"><strong>Added after concept testing.</strong> 3 of 7 participants wanted to check a claim against how they felt.</p>
               <p class="il-side"><strong>The step I missed in May.</strong> The original fever-arc claim never asked whether the pattern fit how I felt.</p>
               <p class="il-side">Recall fades. Asking sooner, or with specific cues, is the next step (a design implication, not built).</p>
             </div>
@@ -845,6 +881,38 @@
         <p>The research establishes the case for an interpretation
         layer. It does not establish that understanding changes
         behavior</p>
+      </div>
+    </div>
+
+    <div class="beyond fade-in">
+      <h3>Beyond the prototype</h3>
+      <p class="beyond-lead"><strong>From detecting patterns to supporting understanding.</strong>
+      Fluent explores a different role for AI in personal health: not to tell people what their
+      data means, but to help them investigate what might explain it. The goal is
+      better-informed questions, not more confident answers.</p>
+      <div class="beyond-grid">
+        <div class="beyond-col">
+          <div class="beyond-head">Open questions</div>
+          <div class="beyond-card"><strong>Meaningful deviations</strong><p>A +10 bpm RHR rule would flag about 20 days a year in my data (103 days, Jan 2022–Oct 2026). When is a change worth surfacing?</p></div>
+          <div class="beyond-card"><strong>Changing baselines</strong><p>Training, travel, and routine shift what's normal. How can Fluent recognize when a baseline is no longer relevant?</p></div>
+          <div class="beyond-card"><strong>Context and recall</strong><p>I reconstructed past context from calendars, photos, and workouts. What would people be comfortable sharing, and how could Fluent help them recall it?</p></div>
+          <div class="beyond-card"><strong>False patterns</strong><p>More history creates more opportunities for coincidence. How can Fluent prevent hypotheses from reading as conclusions?</p></div>
+        </div>
+        <div class="beyond-col">
+          <div class="beyond-head">Designing boundaries for AI</div>
+          <div class="beyond-card"><strong>May propose</strong>
+            <ul><li>Comparable patterns from personal history</li><li>Questions that distinguish possible explanations</li><li>Language from authored templates</li></ul></div>
+          <div class="beyond-card"><strong>May not</strong>
+            <ul><li>Diagnose or declare a cause</li><li>Make claims without supporting evidence</li><li>Override the user's experience</li></ul></div>
+          <p class="beyond-note">Design implications, not built. Must also account for imperfect recall and the possibility that prompts influence responses.</p>
+        </div>
+        <div class="beyond-col">
+          <div class="beyond-head">Where I'd take it next</div>
+          <div class="beyond-card"><strong>Timely prompts</strong><p>Ask on the same or next day and, with permission, draw context from calendar and workouts.</p></div>
+          <div class="beyond-card"><strong>Recover missing context</strong><p>Investigate ways to recover missing context without relying on invasive data sources.</p></div>
+          <div class="beyond-card"><strong>User testing</strong><p>Can they follow, question and correct the loop, and does a cue (a calendar entry or photo) recover context better than memory alone?</p></div>
+          <p class="beyond-note">Design implications, not built.</p>
+        </div>
       </div>
     </div>
 
